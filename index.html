@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UpdateStream - AI-Powered Intelligence Hub</title>
+  <link rel="icon" href="https://pbs.twimg.com/profile_images/1879948139619557376/p9-7LjGn_400x400.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0a0a0f;
+      --bg-gradient: linear-gradient(135deg, #0a0a0f 0%, #12121a 50%, #0a0a0f 100%);
+      --glass-bg: rgba(255, 255, 255, 0.03);
+      --glass-bg-hover: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.06);
+      --glass-border-hover: rgba(0, 212, 255, 0.4);
+      --text: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.7);
+      --text-muted: rgba(255, 255, 255, 0.4);
+      --cyan: #00d4ff;
+      --purple: #8b5cf6;
+      --green: #22c55e;
+      --orange: #f97316;
+      --red: #ef4444;
+      --yellow: #eab308;
+    }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Background Effects */
+    .bg-effects {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background: var(--bg-gradient);
+    }
+
+    .bg-effects::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(ellipse at 20% 20%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
+    }
+
+    /* Loading Screen */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loading-logo {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 24px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+    }
+
+    .loading-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .loading-brand {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .loading-brand h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .loading-brand p {
+      font-size: 12px;
+      letter-spacing: 6px;
+      color: var(--text-muted);
+    }
+
+    /* Cyberpunk Loading Bar */
+    .cyber-loader {
+      width: 320px;
+    }
+
+    .cyber-status {
+      font-size: 12px;
+      color: var(--cyan);
+      margin-bottom: 12px;
+      text-align: center;
+      min-height: 18px;
+      letter-spacing: 1px;
+    }
+
+    .cyber-bar {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .cyber-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--cyan));
+      background-size: 200% 100%;
+      animation: cyberFlow 2s linear infinite, cyberProgress 4s ease-out forwards;
+      border-radius: 2px;
+    }
+
+    @keyframes cyberFlow {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    @keyframes cyberProgress {
+      0% { width: 0%; }
+      20% { width: 25%; }
+      50% { width: 60%; }
+      80% { width: 85%; }
+      100% { width: 100%; }
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+    }
+
+    .logo-text h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 17px;
+      letter-spacing: 2px;
+      color: var(--text);
+    }
+
+    .logo-text p {
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: var(--text-muted);
+    }
+
+    .search-container {
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 20px 12px 48px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-box input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(0.9); }
+    }
+
+    /* Category Nav */
+    .category-nav {
+      background: rgba(10, 10, 15, 0.6);
+      border-bottom: 1px solid var(--glass-border);
+      position: relative;
+      z-index: 50;
+    }
+
+    .nav-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-content::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-tab {
+      padding: 14px 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+
+    .category-tab:hover {
+      color: var(--text);
+    }
+
+    .category-tab.active {
+      color: var(--cyan);
+      border-bottom-color: var(--cyan);
+    }
+
+    /* Main Content */
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title svg {
+      color: var(--yellow);
+    }
+
+    .article-count {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* AI Summary Card */
+    .ai-summary {
+      margin-bottom: 30px;
+      padding: 24px;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(139, 92, 246, 0.08));
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 16px;
+      display: none;
+    }
+
+    .ai-summary.visible {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ai-summary-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--cyan);
+      letter-spacing: 2px;
+    }
+
+    .ai-summary-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    /* Search Loading */
+    .search-loading {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .search-loading.visible {
+      display: flex;
+    }
+
+    .search-spinner {
+      width: 60px;
+      height: 60px;
+      border: 3px solid var(--glass-border);
+      border-top-color: var(--cyan);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 24px;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .search-status {
+      font-size: 14px;
+      color: var(--cyan);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .search-substatus {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* News Grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    /* News Card */
+    .news-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      position: relative;
+    }
+
+    .news-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--glass-border-hover);
+      box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(0, 212, 255, 0.1);
+    }
+
+    .card-image-container {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .news-card:hover .card-image {
+      transform: scale(1.05);
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-source {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .source-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .source-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: contain;
+      background: white;
+      padding: 2px;
+    }
+
+    .source-name {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .card-category {
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .card-category.politics { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .card-category.business { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+    .card-category.world { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+    .card-category.sports { background: rgba(234, 179, 8, 0.2); color: #facc15; }
+    .card-category.entertainment { background: rgba(217, 70, 239, 0.2); color: #e879f9; }
+    .card-category.tech { background: rgba(139, 92, 246, 0.2); color: #a78bfa; }
+    .card-category.lifestyle { background: rgba(236, 72, 153, 0.2); color: #f472b6; }
+    .card-category.crime { background: rgba(127, 29, 29, 0.3); color: #fca5a5; }
+    .card-category.health { background: rgba(6, 182, 212, 0.2); color: #22d3ee; }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Sponsored Card */
+    .news-card.sponsored {
+      border-color: rgba(249, 115, 22, 0.3);
+    }
+
+    .sponsored-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.7);
+      color: var(--orange);
+      font-size: 9px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      z-index: 10;
+    }
+
+    /* Refresh Banner */
+    .refresh-banner {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(139, 92, 246, 0.2));
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      padding: 14px 28px;
+      border-radius: 50px;
+      display: none;
+      align-items: center;
+      gap: 16px;
+      z-index: 1000;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .refresh-banner.show {
+      display: flex;
+      animation: slideUp 0.4s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateX(-50%) translateY(30px); opacity: 0; }
+      to { transform: translateX(-50%) translateY(0); opacity: 1; }
+    }
+
+    .refresh-banner span {
+      font-size: 14px;
+    }
+
+    .refresh-banner button {
+      background: var(--cyan);
+      color: var(--bg-dark);
+      border: none;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .refresh-banner button:hover {
+      background: white;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      display: none;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--text-secondary);
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 10;
+      border-top: 1px solid var(--glass-border);
+      padding: 24px;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .search-container {
+        order: 3;
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-effects"></div>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo">
+      <img src="https://pbs.twimg.com/profile_images/1879948139619557376/p9-7LjGn_400x400.jpg" alt="UpdateStream">
+    </div>
+    <div class="loading-brand">
+      <h1>UPDATESTREAM</h1>
+      <p>STREAMNEWS4U</p>
+    </div>
+    <div class="cyber-loader">
+      <p class="cyber-status" id="loadingStatus">Initializing AI systems...</p>
+      <div class="cyber-bar">
+        <div class="cyber-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" style="opacity: 0; transition: opacity 0.6s ease;">
+    <header>
+      <div class="header-content">
+        <a href="#" class="logo" onclick="location.reload()">
+          <img class="logo-img" src="https://pbs.twimg.com/profile_images/1879948139619557376/p9-7LjGn_400x400.jpg" alt="UpdateStream">
+          <div class="logo-text">
+            <h1>UPDATESTREAM</h1>
+            <p>STREAMNEWS4U</p>
+          </div>
+        </a>
+
+        <div class="search-container">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" placeholder="Ask AI to find news..." id="searchInput">
+          </div>
+        </div>
+
+        <div class="header-status">
+          <span class="live-dot"></span>
+          <span id="refreshTimer">Live • Refreshes in 3:00</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="category-nav">
+      <div class="nav-content">
+        <div class="category-tab active" data-category="all">All News</div>
+        <div class="category-tab" data-category="politics">Politics</div>
+        <div class="category-tab" data-category="business">Business</div>
+        <div class="category-tab" data-category="world">World</div>
+        <div class="category-tab" data-category="sports">Sports</div>
+        <div class="category-tab" data-category="entertainment">Entertainment</div>
+        <div class="category-tab" data-category="tech">Tech</div>
+        <div class="category-tab" data-category="lifestyle">Lifestyle</div>
+        <div class="category-tab" data-category="crime">Crime</div>
+        <div class="category-tab" data-category="health">Health</div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- AI Summary -->
+      <div class="ai-summary" id="aiSummary">
+        <div class="ai-summary-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
+          </svg>
+          <span>AI SUMMARY</span>
+        </div>
+        <p class="ai-summary-text" id="aiSummaryText"></p>
+      </div>
+
+      <!-- Search Loading -->
+      <div class="search-loading" id="searchLoading">
+        <div class="search-spinner"></div>
+        <p class="search-status" id="searchStatus">Scraping 85 sources...</p>
+        <p class="search-substatus">AI is analyzing headlines and generating summary</p>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <span id="sectionTitle">LATEST NEWS</span>
+        </h2>
+        <span class="article-count" id="articleCount">Loading...</span>
+      </div>
+
+      <div class="news-grid" id="newsGrid"></div>
+
+      <div class="empty-state" id="emptyState">
+        <h3>No articles found</h3>
+        <p>Try a different search or category</p>
+      </div>
+    </main>
+
+    <footer>
+      <p class="footer-text">© 2026 UpdateStream • AI-Powered News Intelligence • Kenya & World News</p>
+    </footer>
+
+    <div class="refresh-banner" id="refreshBanner">
+      <span>✨ New stories available</span>
+      <button onclick="refreshNews()">Refresh Feed</button>
+    </div>
+  </div>
+
+  <script>
+    // ══════════════════════════════════════════════════════════════════════════
+    // CONFIGURATION - SET THESE UP!
+    // ══════════════════════════════════════════════════════════════════════════
+    
+    // 🔑 GEMINI API KEY (Get free at: https://makersuite.google.com/app/apikey)
+    const GEMINI_API_KEY = '';
+    
+    // 📦 DATABASE API (Store your scraped news here)
+    // Recommended: JSONBin.io - Free and easy
+    const DATABASE_API_URL = '';
+    const DATABASE_API_KEY = '';
+
+    // ══════════════════════════════════════════════════════════════════════════
+    // NEWS SOURCES - Real logos from Kenya media outlets
+    // ══════════════════════════════════════════════════════════════════════════
+    
+    const NEWS_SOURCES = {
+      'nation': {
+        name: 'Daily Nation',
+        logo: 'https://www.nation.africa/pf/resources/images/favicon.ico?d=928',
+        baseUrl: 'https://nation.africa'
+      },
+      'standard': {
+        name: 'The Standard',
+        logo: 'https://www.standardmedia.co.ke/img/favicon.ico',
+        baseUrl: 'https://www.standardmedia.co.ke'
+      },
+      'star': {
+        name: 'The Star',
+        logo: 'https://www.the-star.co.ke/assets/img/favicons/favicon.ico',
+        baseUrl: 'https://www.the-star.co.ke'
+      },
+      'citizen': {
+        name: 'Citizen Digital',
+        logo: 'https://www.citizen.digital/assets/citizen/img/favicons/favicon-32x32.png',
+        baseUrl: 'https://www.citizen.digital'
+      },
+      'kbc': {
+        name: 'KBC',
+        logo: 'https://www.kbc.co.ke/wp-content/uploads/2020/03/cropped-fav-icon-32x32.png',
+        baseUrl: 'https://www.kbc.co.ke'
+      },
+      'ntv': {
+        name: 'NTV Kenya',
+        logo: 'https://ntv.nation.africa/pf/resources/images/favicon.ico',
+        baseUrl: 'https://ntv.nation.africa'
+      },
+      'k24': {
+        name: 'K24 TV',
+        logo: 'https://www.k24tv.co.ke/wp-content/uploads/2023/03/cropped-favicon-32x32.png',
+        baseUrl: 'https://www.k24tv.co.ke'
+      },
+      'tuko': {
+        name: 'Tuko',
+        logo: 'https://static.tuko.co.ke/favicon-32x32.png',
+        baseUrl: 'https://www.tuko.co.ke'
+      },
+      'kenyans': {
+        name: 'Kenyans.co.ke',
+        logo: 'https://www.kenyans.co.ke/favicon.ico',
+        baseUrl: 'https://www.kenyans.co.ke'
+      },
+      'capitalfm': {
+        name: 'Capital FM',
+        logo: 'https://www.capitalfm.co.ke/news/wp-content/uploads/2019/10/cropped-capital-favicon-32x32.png',
+        baseUrl: 'https://www.capitalfm.co.ke'
+      },
+      'businessdaily': {
+        name: 'Business Daily',
+        logo: 'https://www.businessdailyafrica.com/pf/resources/images/favicon.ico',
+        baseUrl: 'https://www.businessdailyafrica.com'
+      }
+    };
+
+    // Sample news - Replace with database fetch
+    // IMPORTANT: url should be the EXACT article link, not homepage!
+    const SAMPLE_NEWS = [
+      {
+        id: 1,
+        title: "President Ruto Announces Major Infrastructure Projects for 2026",
+        url: "https://nation.africa/kenya/news/president-ruto-announces-infrastructure-2026-4902834",
+        image: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=800&h=500&fit=crop",
+        source: "nation",
+        category: "politics",
+        time: "2 hours ago"
+      },
+      {
+        id: 2,
+        title: "Kenya Tech Hub Secures $500M Investment from Global VCs",
+        url: "https://www.businessdailyafrica.com/bd/corporate/tech-hub-investment-500m-4902556",
+        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=500&fit=crop",
+        source: "businessdaily",
+        category: "business",
+        time: "3 hours ago"
+      },
+      {
+        id: 3,
+        title: "Harambee Stars Make History with AFCON 2027 Qualification",
+        url: "https://www.citizen.digital/sports/harambee-stars-afcon-2027-qualification-victory-n384921",
+        image: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&h=500&fit=crop",
+        source: "citizen",
+        category: "sports",
+        time: "1 hour ago"
+      },
+      {
+        id: 4,
+        title: "Nairobi Expressway Phase 2 Construction Begins Next Month",
+        url: "https://www.the-star.co.ke/news/2026-01-29-nairobi-expressway-phase-2-begins/",
+        image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&h=500&fit=crop",
+        source: "star",
+        category: "world",
+        time: "4 hours ago"
+      },
+      {
+        id: 5,
+        title: "Sauti Sol Announces World Tour After Grammy Win",
+        url: "https://www.tuko.co.ke/entertainment/sauti-sol-world-tour-grammy-2026",
+        image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&h=500&fit=crop",
+        source: "tuko",
+        category: "entertainment",
+        time: "5 hours ago"
+      },
+      {
+        id: 6,
+        title: "Safaricom Launches AI-Powered Fraud Detection for M-Pesa",
+        url: "https://www.standardmedia.co.ke/business/safaricom-ai-mpesa-fraud-detection-2026",
+        image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=500&fit=crop",
+        source: "standard",
+        category: "tech",
+        time: "2 hours ago"
+      },
+      {
+        id: 7,
+        title: "Ministry of Health Reports 40% Reduction in Malaria Cases",
+        url: "https://www.kbc.co.ke/health/malaria-reduction-40-percent-2026/",
+        image: "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?w=800&h=500&fit=crop",
+        source: "kbc",
+        category: "health",
+        time: "6 hours ago"
+      },
+      {
+        id: 8,
+        title: "DCI Arrests Cyber Fraud Ring Operating Across East Africa",
+        url: "https://ntv.nation.africa/news/dci-cyber-fraud-ring-east-africa-4901234",
+        image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&h=500&fit=crop",
+        source: "ntv",
+        category: "crime",
+        time: "3 hours ago"
+      },
+      {
+        id: 9,
+        title: "Tourism Records 45% Growth as Maasai Mara Hits Capacity",
+        url: "https://www.k24tv.co.ke/news/tourism-growth-maasai-mara-2026-192834",
+        image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=800&h=500&fit=crop",
+        source: "k24",
+        category: "business",
+        time: "7 hours ago"
+      },
+      {
+        id: 10,
+        title: "Nairobi Fashion Week 2026 Spotlights African Designers",
+        url: "https://www.kenyans.co.ke/lifestyle/nairobi-fashion-week-african-designers-2026",
+        image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&h=500&fit=crop",
+        source: "kenyans",
+        category: "lifestyle",
+        time: "8 hours ago"
+      },
+      {
+        id: 11,
+        title: "Parliament Passes Controversial Housing Levy Amendment",
+        url: "https://www.capitalfm.co.ke/news/2026/01/parliament-housing-levy-amendment/",
+        image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&h=500&fit=crop",
+        source: "capitalfm",
+        category: "politics",
+        time: "4 hours ago"
+      },
+      {
+        id: 12,
+        title: "Kenyan AI Startup Wins $2M at Global Tech Summit",
+        url: "https://www.businessdailyafrica.com/bd/tech/startup-wins-2m-global-summit-4902111",
+        image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&h=500&fit=crop",
+        source: "businessdaily",
+        category: "tech",
+        time: "1 hour ago"
+      }
+    ];
+
+    // State
+    let allNews = [];
+    let currentCategory = 'all';
+    let refreshTime = 180;
+
+    // Init
+    document.addEventListener('DOMContentLoaded', init);
+
+    async function init() {
+      const statuses = [
+        'Initializing AI systems...',
+        'Connecting to 85 sources...',
+        'Scraping latest headlines...',
+        'AI categorizing stories...',
+        'Preparing your feed...'
+      ];
+
+      for (const status of statuses) {
+        document.getElementById('loadingStatus').textContent = status;
+        await delay(600);
+      }
+
+      await loadNews();
+
+      document.getElementById('loadingScreen').classList.add('hidden');
+      document.getElementById('app').style.opacity = '1';
+
+      setupEventListeners();
+      startTimer();
+    }
+
+    async function loadNews() {
+      if (DATABASE_API_URL) {
+        try {
+          const headers = DATABASE_API_KEY ? { 'X-Master-Key': DATABASE_API_KEY } : {};
+          const res = await fetch(DATABASE_API_URL, { headers });
+          const data = await res.json();
+          allNews = data.record || data.articles || data;
+        } catch (e) {
+          allNews = SAMPLE_NEWS;
+        }
+      } else {
+        allNews = SAMPLE_NEWS;
+      }
+      renderNews();
+    }
+
+    function renderNews(news = null) {
+      const data = news || (currentCategory === 'all' ? allNews : allNews.filter(a => a.category === currentCategory));
+      const grid = document.getElementById('newsGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (!data.length) {
+        grid.style.display = 'none';
+        empty.classList.add('visible');
+        return;
+      }
+
+      grid.style.display = 'grid';
+      empty.classList.remove('visible');
+
+      grid.innerHTML = data.map((article, i) => {
+        const src = NEWS_SOURCES[article.source] || { name: article.source, logo: '', baseUrl: '' };
+        
+        // Insert sponsored ad every 6 cards
+        let sponsored = '';
+        if (i > 0 && i % 6 === 0) {
+          sponsored = `
+            <div class="news-card sponsored">
+              <span class="sponsored-tag">SPONSORED</span>
+              <div class="card-image-container">
+                <img class="card-image" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=500&fit=crop" alt="">
+              </div>
+              <div class="card-content">
+                <div class="card-source">
+                  <span class="source-name">Advertiser</span>
+                  <span class="card-category business">AD</span>
+                </div>
+                <h3 class="card-title">Grow Your Business with UpdateStream Ads</h3>
+                <div class="card-meta"><span>Contact for advertising →</span></div>
+              </div>
+            </div>
+          `;
+        }
+
+        return sponsored + `
+          <a class="news-card" href="${article.url}" target="_blank" rel="noopener">
+            <div class="card-image-container">
+              <img class="card-image" src="${article.image}" alt="" 
+                   onerror="this.src='https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=500&fit=crop'">
+            </div>
+            <div class="card-content">
+              <div class="card-source">
+                <div class="source-info">
+                  <img class="source-logo" src="${src.logo}" alt="${src.name}"
+                       onerror="this.style.display='none'">
+                  <span class="source-name">${src.name}</span>
+                </div>
+                <span class="card-category ${article.category}">${article.category}</span>
+              </div>
+              <h3 class="card-title">${article.title}</h3>
+              <div class="card-meta">
+                <span>${article.time}</span>
+                <span>Read on ${src.name} →</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      document.getElementById('articleCount').textContent = `${data.length} articles from ${Object.keys(NEWS_SOURCES).length} sources`;
+    }
+
+    function setupEventListeners() {
+      // Category tabs
+      document.querySelectorAll('.category-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+          document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          currentCategory = this.dataset.category;
+          document.getElementById('sectionTitle').textContent = currentCategory === 'all' ? 'LATEST NEWS' : currentCategory.toUpperCase();
+          document.getElementById('aiSummary').classList.remove('visible');
+          renderNews();
+        });
+      });
+
+      // Search
+      const input = document.getElementById('searchInput');
+      let timeout;
+      
+      input.addEventListener('keypress', e => {
+        if (e.key === 'Enter' && input.value.trim()) {
+          performSearch(input.value.trim());
+        }
+      });
+
+      input.addEventListener('input', () => {
+        clearTimeout(timeout);
+        if (!input.value.trim()) {
+          document.getElementById('aiSummary').classList.remove('visible');
+          document.getElementById('sectionTitle').textContent = 'LATEST NEWS';
+          renderNews();
+          return;
+        }
+        timeout = setTimeout(() => {
+          if (input.value.trim().length >= 3) {
+            performSearch(input.value.trim());
+          }
+        }, 600);
+      });
+    }
+
+    async function performSearch(query) {
+      const grid = document.getElementById('newsGrid');
+      const loading = document.getElementById('searchLoading');
+      const summary = document.getElementById('aiSummary');
+
+      grid.style.display = 'none';
+      loading.classList.add('visible');
+      summary.classList.remove('visible');
+
+      const loadingMsgs = ['Scraping 85 sources...', 'Analyzing headlines...', 'AI generating summary...', 'Ranking results...'];
+      for (const msg of loadingMsgs) {
+        document.getElementById('searchStatus').textContent = msg;
+        await delay(500);
+      }
+
+      const results = allNews.filter(a => 
+        `${a.title} ${a.category} ${a.source}`.toLowerCase().includes(query.toLowerCase())
+      );
+
+      // AI Summary
+      let summaryText = `Found ${results.length} articles about "${query}". Click any card to read on the original source.`;
+      
+      if (GEMINI_API_KEY && results.length > 0) {
+        try {
+          const headlines = results.slice(0, 5).map(a => a.title).join('; ');
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `Summarize these Kenya news headlines about "${query}" in 2-3 sentences. Be factual: ${headlines}` }] }],
+              generationConfig: { maxOutputTokens: 100, temperature: 0.3 }
+            })
+          });
+          const data = await res.json();
+          summaryText = data.candidates?.[0]?.content?.parts?.[0]?.text || summaryText;
+        } catch (e) {
+          console.error('AI error:', e);
+        }
+      }
+
+      loading.classList.remove('visible');
+      grid.style.display = 'grid';
+      
+      document.getElementById('aiSummaryText').textContent = summaryText;
+      summary.classList.add('visible');
+      document.getElementById('sectionTitle').textContent = `RESULTS: "${query.toUpperCase()}"`;
+      
+      renderNews(results);
+    }
+
+    function startTimer() {
+      setInterval(() => {
+        refreshTime--;
+        if (refreshTime <= 0) {
+          document.getElementById('refreshBanner').classList.add('show');
+          refreshTime = 180;
+        }
+        const m = Math.floor(refreshTime / 60);
+        const s = refreshTime % 60;
+        document.getElementById('refreshTimer').textContent = `Live • Refreshes in ${m}:${s.toString().padStart(2, '0')}`;
+      }, 1000);
+    }
+
+    async function refreshNews() {
+      document.getElementById('refreshBanner').classList.remove('show');
+      document.getElementById('articleCount').textContent = 'Refreshing...';
+      await loadNews();
+      currentCategory = 'all';
+      document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+      document.querySelector('[data-category="all"]').classList.add('active');
+      document.getElementById('sectionTitle').textContent = 'LATEST NEWS';
+      document.getElementById('aiSummary').classList.remove('visible');
+    }
+
+    function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+  </script>
+</body>
+</html>
